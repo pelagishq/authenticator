@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:local_auth/local_auth.dart';
@@ -16,6 +17,7 @@ import 'services/otp_parser.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  SecureAccountStore().preload();
   runApp(const KutraAuthenticatorApp());
 }
 
@@ -85,6 +87,7 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _store.preload();
     _checkBiometric();
   }
 
@@ -108,13 +111,18 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
   }
 
   Future<void> _checkBiometric() async {
-    final enabled = await _store.getBiometricEnabled();
-    if (!mounted) return;
-    if (!enabled) {
-      setState(() => _locked = false);
-      return;
+    try {
+      final enabled = await _store.getBiometricEnabled();
+      if (!mounted) return;
+      if (!enabled) {
+        setState(() => _locked = false);
+        return;
+      }
+      _authenticate(shouldCheckAvailability: true);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _denied = true);
     }
-    _authenticate(shouldCheckAvailability: true);
   }
 
   Future<void> _authenticate({bool shouldCheckAvailability = false}) async {
@@ -137,7 +145,8 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
 
     try {
       final success = await _auth.authenticate(
-        localizedReason: 'Kutra Authenticator\'ı açmak için kimlik doğrulaması yapın.',
+        localizedReason:
+            'Kutra Authenticator\'ı açmak için kimlik doğrulaması yapın.',
         options: const AuthenticationOptions(
           biometricOnly: false,
           stickyAuth: true,
@@ -160,7 +169,7 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
-      duration: const Duration(milliseconds: 200),
+      duration: const Duration(milliseconds: 120),
       child: _buildScreen(),
     );
   }
@@ -257,6 +266,7 @@ class AuthenticatorHome extends StatefulWidget {
 
 class _AuthenticatorHomeState extends State<AuthenticatorHome> {
   final _store = SecureAccountStore();
+  final _auth = LocalAuthentication();
   final _manualController = TextEditingController();
   final List<OtpAccount> _accounts = [];
   late final Timer _timer;
@@ -337,7 +347,8 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
 
   Future<void> _exportAccounts() async {
     final json = BackupService.exportJson(_accounts);
-    await SharePlus.instance.share(ShareParams(text: json, subject: 'Kutra Authenticator Yedek'));
+    await SharePlus.instance
+        .share(ShareParams(text: json, subject: 'Kutra Authenticator Yedek'));
   }
 
   Future<void> _importAccounts() async {
@@ -396,7 +407,8 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
     try {
       final encrypted =
           BackupService.exportEncrypted(_accounts, passwordController.text);
-      await SharePlus.instance.share(ShareParams(text: encrypted, subject: 'Kutra Şifreli Yedek'));
+      await SharePlus.instance
+          .share(ShareParams(text: encrypted, subject: 'Kutra Şifreli Yedek'));
       if (!mounted) return;
       _showMessage('Şifreli yedek paylaşıldı.');
     } catch (e) {
@@ -465,7 +477,20 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
   }
 
   Future<void> _showSettings() async {
-    final biometricEnabled = await _store.getBiometricEnabled();
+    var biometricEnabled = await _store.getBiometricEnabled();
+    var biometricAvailable = false;
+    if (!kIsWeb) {
+      try {
+        final results = await Future.wait([
+          _auth.canCheckBiometrics,
+          _auth.isDeviceSupported(),
+          _auth.getAvailableBiometrics().then((types) => types.isNotEmpty),
+        ]);
+        biometricAvailable = results.any((supported) => supported);
+      } catch (_) {
+        biometricAvailable = false;
+      }
+    }
     if (!mounted) return;
     await showModalBottomSheet(
       context: context,
@@ -538,16 +563,58 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
               builder: (ctx, setInnerState) => SwitchListTile(
                 secondary: Icon(
                   Icons.fingerprint,
-                  color: biometricEnabled ? KutraColors.cyan : KutraColors.dim,
+                  color: !biometricAvailable
+                      ? KutraColors.dim
+                      : biometricEnabled
+                          ? KutraColors.cyan
+                          : KutraColors.dim,
                 ),
                 title: const Text('Biyometrik Kilit',
                     style: TextStyle(color: KutraColors.text)),
+                subtitle: Text(
+                  !biometricAvailable
+                      ? 'Bu platformda biyometrik kilit kullanılamıyor'
+                      : 'Platformun biyometrik doğrulamasını kullanır',
+                  style: const TextStyle(color: KutraColors.muted),
+                ),
                 value: biometricEnabled,
                 activeTrackColor: KutraColors.cyan,
-                onChanged: (value) async {
-                  await _store.setBiometricEnabled(value);
-                  setInnerState(() {});
-                },
+                onChanged: !biometricAvailable
+                    ? null
+                    : (value) async {
+                        setInnerState(() {
+                          biometricEnabled = value;
+                        });
+                        try {
+                          if (value) {
+                            final success = await _auth.authenticate(
+                              localizedReason:
+                                  'Biyometrik kilidi etkinleştirmek için doğrulayın.',
+                              options: const AuthenticationOptions(
+                                biometricOnly: false,
+                                stickyAuth: true,
+                              ),
+                            );
+                            if (!success) {
+                              if (!ctx.mounted) return;
+                              setInnerState(() {
+                                biometricEnabled = false;
+                              });
+                              _showMessage(
+                                'Biyometrik doğrulama tamamlanmadı.',
+                              );
+                              return;
+                            }
+                          }
+                          await _store.setBiometricEnabled(value);
+                        } catch (_) {
+                          if (!ctx.mounted) return;
+                          setInnerState(() {
+                            biometricEnabled = !value;
+                          });
+                          _showMessage('Biyometrik ayar kaydedilemedi.');
+                        }
+                      },
               ),
             ),
             const SizedBox(height: 16),
