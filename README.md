@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Kutra Authenticator Logo" width="120"/>
+  <img src="assets/logo.png" alt="Pelagis Authenticator Logo" width="120"/>
 </p>
 
-<h1 align="center">Kutra Authenticator</h1>
+<h1 align="center">Pelagis Authenticator</h1>
 
 <p align="center">
   <b>A privacy-first, cross-platform authentication system built for modern applications and developers.</b>
@@ -12,15 +12,21 @@
   <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
   <img src="https://img.shields.io/badge/License-MIT/Apache--2.0-blue?style=for-the-badge"  alt="License"/>
   <img src="https://img.shields.io/badge/Platforms-Mobile%20%7C%20Desktop-green?style=for-the-badge" alt="Platforms" />
-  <img src="https://img.shields.io/github/stars/KutraCorporation/authenticator?style=for-the-badge" alt="Stars" />
-  <img src="https://img.shields.io/github/forks/KutraCorporation/authenticator?style=for-the-badge" alt="Forks" />
+  <img src="https://img.shields.io/github/stars/PelagisCorporation/authenticator?style=for-the-badge" alt="Stars" />
+  <img src="https://img.shields.io/github/forks/PelagisCorporation/authenticator?style=for-the-badge" alt="Forks" />
+  <img src="https://img.shields.io/github/last-commit/Pelagiscorporation/authenticator?style=for-the-badge" alt="Last Commit" />
 </p>
 
 ---
 
-Kutra Authenticator is not just a login system — it is a secure identity layer designed for offline-first usage, encrypted backups, and full OTPAuth compatibility. Unlike rigid alternatives, Kutra offers a **Developer Mode** with fully customizable OTP parameters.
+Pelagis Authenticator is not just a login system — it is a secure identity layer designed for offline-first usage, encrypted backups, and full OTPAuth compatibility. Unlike rigid alternatives, Pelagis offers a **Developer Mode** with fully customizable OTP parameters.
+
+
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FPelagisCorporation%2Fauthenticator.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2FPelagisCorporation%2Fauthenticator?ref=badge_large)
 
 ## 🚀 Vision
+[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2FPelagisCorporation%2Fauthenticator.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2FPelagisCorporation%2Fauthenticator?ref=badge_shield)
+
 
 Replace fragmented authentication apps with a unified, open, and secure identity ecosystem. **Beyond Limits.**
 
@@ -58,21 +64,22 @@ Replace fragmented authentication apps with a unified, open, and secure identity
 ## 🛠️ Installation
 
 ```bash
-git clone https://github.com/KutraCorporation/authenticator.git
+git clone https://github.com/PelagisCorporation/authenticator.git
 cd authenticator
 flutter pub get
 flutter run
 ```
 
-## 🤝 Contributing
+## Contribute
+We welcome your contributions!
 
-Kutra is open-source. Contributors can extend:
-
-OTPAuth parsing engine
-encryption modules
-platform integrations
+* Fork
+* Create a Feature branch (git checkout -b feature/amazing-feature)
+* Commit your changes (git commit -m 'Add amazing feature')
+* Push your branch (git push origin feature/amazing-feature)
+* Create a Pull Request
 
 ##  License
 Open-source (MIT / Apache 2.0 depending on module)
 
-> Built with privacy, simplicity, and developer freedom in mind.<br/>Kutra Corporation — Beyond Limits.
+> Built with privacy, simplicity, and developer freedom in mind.<br/>Pelagis Corporation — Beyond Limits.

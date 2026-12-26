@@ -7,14 +7,14 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val keystorePropertiesFile = rootProject.file("kutra_key.jks")
+val keystorePropertiesFile = rootProject.file("Pelagis_key.jks")
 val keystoreProperties = Properties()
 if (keystorePropertiesFile.exists()) {
     keystoreProperties.load(FileInputStream(keystorePropertiesFile))
 }
 
 android {
-    namespace = "com.kutra.authenticator"
+    namespace = "com.pelagis.authenticator"
     compileSdk = 36
     ndkVersion = "27.0.12077973"
 
@@ -28,7 +28,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.kutra.authenticator"
+        applicationId = "com.pelagis.authenticator"
         minSdk = 26
         targetSdk = 36
         versionCode = flutter.versionCode

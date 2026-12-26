@@ -10,7 +10,7 @@ class BackupService {
   static String exportJson(List<OtpAccount> accounts) {
     final data = {
       'version': 2,
-      'type': 'kutra_backup',
+      'type': 'Pelagis_backup',
       'accounts': accounts.map((a) => a.toJson()).toList(),
     };
     return const JsonEncoder.withIndent('  ').convert(data);

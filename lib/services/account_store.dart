@@ -5,8 +5,8 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import '../models/otp_account.dart';
 
 class SecureAccountStore {
-  static const _key = 'kutra_accounts_v2';
-  static const _biometricKey = 'kutra_biometric_enabled';
+  static const _key = 'Pelagis_accounts_v2';
+  static const _biometricKey = 'Pelagis_biometric_enabled';
   final FlutterSecureStorage _storage = const FlutterSecureStorage();
   static bool? _cachedBiometricEnabled;
   static Future<bool>? _biometricRequest;

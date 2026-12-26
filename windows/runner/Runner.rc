@@ -89,13 +89,13 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "Kutra" "\0"
-            VALUE "FileDescription", "Kutra Authenticator" "\0"
+            VALUE "CompanyName", "Pelagis" "\0"
+            VALUE "FileDescription", "Pelagis Authenticator" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
-            VALUE "InternalName", "Kutra Authenticator" "\0"
-            VALUE "LegalCopyright", "Copyright (C) 2026 Kutra. All rights reserved." "\0"
-            VALUE "OriginalFilename", "kutra_authenticator.exe" "\0"
-            VALUE "ProductName", "Kutra Authenticator" "\0"
+            VALUE "InternalName", "Pelagis Authenticator" "\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 Pelagis. All rights reserved." "\0"
+            VALUE "OriginalFilename", "Pelagis_authenticator.exe" "\0"
+            VALUE "ProductName", "Pelagis Authenticator" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

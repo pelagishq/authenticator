@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   test('parses otpauth TOTP uri', () {
     final account = OtpAuthParser.parse(
-      'otpauth://totp/Kutra:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Kutra&algorithm=SHA1&digits=6&period=30',
+      'otpauth://totp/Pelagis:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Pelagis&algorithm=SHA1&digits=6&period=30',
     );
 
-    expect(account.issuer, 'Kutra');
+    expect(account.issuer, 'Pelagis');
     expect(account.displayLabel, 'user@example.com');
     expect(account.digits, 6);
     expect(account.period, 30);
@@ -17,7 +17,7 @@ void main() {
 
   test('parses otpauth HOTP uri', () {
     final account = OtpAuthParser.parse(
-      'otpauth://hotp/Kutra:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Kutra&counter=42&algorithm=SHA1&digits=6',
+      'otpauth://hotp/Pelagis:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Pelagis&counter=42&algorithm=SHA1&digits=6',
     );
 
     expect(account.type, 'hotp');
@@ -54,7 +54,7 @@ void main() {
 
   test('supports provider-defined digits and period values', () {
     final account = OtpAuthParser.parse(
-      'otpauth://totp/Kutra:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Kutra&digits=12&period=3600',
+      'otpauth://totp/Pelagis:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Pelagis&digits=12&period=3600',
     );
 
     expect(account.digits, 12);

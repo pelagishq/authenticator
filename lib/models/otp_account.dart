@@ -45,7 +45,7 @@ class OtpAccount {
     );
   }
 
-  String get displayIssuer => issuer.isEmpty ? 'Kutra' : issuer;
+  String get displayIssuer => issuer.isEmpty ? 'Pelagis' : issuer;
 
   String get displayLabel {
     if (label.isEmpty) return 'Yeni hesap';

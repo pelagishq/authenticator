@@ -18,10 +18,10 @@ import 'services/otp_parser.dart';
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   SecureAccountStore().preload();
-  runApp(const KutraAuthenticatorApp());
+  runApp(const PelagisAuthenticatorApp());
 }
 
-class KutraColors {
+class PelagisColors {
   static const black = Color(0xFF0A0A0A);
   static const ink = Color(0xFF0D0D0D);
   static const panel = Color(0xFF111111);
@@ -37,30 +37,30 @@ class KutraColors {
   static const borderStrong = Color(0x24FFFFFF);
 }
 
-class KutraAuthenticatorApp extends StatelessWidget {
-  const KutraAuthenticatorApp({super.key});
+class PelagisAuthenticatorApp extends StatelessWidget {
+  const PelagisAuthenticatorApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Kutra Authenticator',
+      title: 'Pelagis Authenticator',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
         fontFamily: 'Roboto',
         colorScheme: ColorScheme.fromSeed(
-          seedColor: KutraColors.cyan,
+          seedColor: PelagisColors.cyan,
           brightness: Brightness.dark,
-          primary: KutraColors.cyan,
-          secondary: KutraColors.purple,
-          surface: KutraColors.panel,
-          onSurface: KutraColors.text,
+          primary: PelagisColors.cyan,
+          secondary: PelagisColors.purple,
+          surface: PelagisColors.panel,
+          onSurface: PelagisColors.text,
         ),
-        scaffoldBackgroundColor: KutraColors.black,
+        scaffoldBackgroundColor: PelagisColors.black,
         snackBarTheme: const SnackBarThemeData(
           behavior: SnackBarBehavior.floating,
-          backgroundColor: KutraColors.panelRaised,
-          contentTextStyle: TextStyle(color: KutraColors.text),
+          backgroundColor: PelagisColors.panelRaised,
+          contentTextStyle: TextStyle(color: PelagisColors.text),
         ),
       ),
       home: const _LockGate(),
@@ -146,7 +146,7 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
     try {
       final success = await _auth.authenticate(
         localizedReason:
-            'Kutra Authenticator\'ı açmak için kimlik doğrulaması yapın.',
+            'Pelagis Authenticator\'ı açmak için kimlik doğrulaması yapın.',
         options: const AuthenticationOptions(
           biometricOnly: false,
           stickyAuth: true,
@@ -178,7 +178,7 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
     if (_denied) {
       return Scaffold(
         key: const ValueKey('denied'),
-        backgroundColor: KutraColors.black,
+        backgroundColor: PelagisColors.black,
         body: Center(
           child: Padding(
             padding: const EdgeInsets.all(32),
@@ -186,12 +186,12 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Icon(Icons.fingerprint,
-                    color: KutraColors.danger, size: 64),
+                    color: PelagisColors.danger, size: 64),
                 const SizedBox(height: 24),
                 const Text(
                   'Kimlik doğrulaması gerekiyor',
                   style: TextStyle(
-                      color: KutraColors.text,
+                      color: PelagisColors.text,
                       fontSize: 20,
                       fontWeight: FontWeight.w900),
                   textAlign: TextAlign.center,
@@ -199,7 +199,7 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
                 const SizedBox(height: 12),
                 const Text(
                   'Uygulamaya erişmek için biyometrik doğrulama yapmalısınız.',
-                  style: TextStyle(color: KutraColors.muted, fontSize: 15),
+                  style: TextStyle(color: PelagisColors.muted, fontSize: 15),
                   textAlign: TextAlign.center,
                 ),
                 const SizedBox(height: 32),
@@ -214,8 +214,8 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
                   label: Text(
                       _isAuthenticating ? 'Doğrulanıyor...' : 'Tekrar dene'),
                   style: FilledButton.styleFrom(
-                    backgroundColor: KutraColors.cyan,
-                    foregroundColor: KutraColors.black,
+                    backgroundColor: PelagisColors.cyan,
+                    foregroundColor: PelagisColors.black,
                   ),
                 ),
               ],
@@ -227,7 +227,7 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
     if (_locked) {
       return Scaffold(
         key: const ValueKey('locked'),
-        backgroundColor: KutraColors.black,
+        backgroundColor: PelagisColors.black,
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -237,9 +237,9 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
                 child: Image.asset('assets/logo.png', width: 64, height: 64),
               ),
               const SizedBox(height: 16),
-              const Text('Kutra',
+              const Text('Pelagis',
                   style: TextStyle(
-                      color: KutraColors.text,
+                      color: PelagisColors.text,
                       fontSize: 22,
                       fontWeight: FontWeight.w900)),
               const SizedBox(height: 24),
@@ -247,7 +247,7 @@ class _LockGateState extends State<_LockGate> with WidgetsBindingObserver {
                   width: 24,
                   height: 24,
                   child: CircularProgressIndicator(
-                      strokeWidth: 2, color: KutraColors.cyan)),
+                      strokeWidth: 2, color: PelagisColors.cyan)),
             ],
           ),
         ),
@@ -348,7 +348,7 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
   Future<void> _exportAccounts() async {
     final json = BackupService.exportJson(_accounts);
     await SharePlus.instance
-        .share(ShareParams(text: json, subject: 'Kutra Authenticator Yedek'));
+        .share(ShareParams(text: json, subject: 'Pelagis Authenticator Yedek'));
   }
 
   Future<void> _importAccounts() async {
@@ -380,16 +380,16 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: KutraColors.panel,
+        backgroundColor: PelagisColors.panel,
         title: const Text('Şifreli Yedek Oluştur',
-            style: TextStyle(color: KutraColors.text)),
+            style: TextStyle(color: PelagisColors.text)),
         content: TextField(
           controller: passwordController,
           obscureText: true,
-          style: const TextStyle(color: KutraColors.text),
+          style: const TextStyle(color: PelagisColors.text),
           decoration: const InputDecoration(
             hintText: 'Yedek şifresi',
-            hintStyle: TextStyle(color: KutraColors.dim),
+            hintStyle: TextStyle(color: PelagisColors.dim),
             border: OutlineInputBorder(),
           ),
         ),
@@ -408,7 +408,7 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
       final encrypted =
           BackupService.exportEncrypted(_accounts, passwordController.text);
       await SharePlus.instance
-          .share(ShareParams(text: encrypted, subject: 'Kutra Şifreli Yedek'));
+          .share(ShareParams(text: encrypted, subject: 'Pelagis Şifreli Yedek'));
       if (!mounted) return;
       _showMessage('Şifreli yedek paylaşıldı.');
     } catch (e) {
@@ -437,16 +437,16 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: KutraColors.panel,
+        backgroundColor: PelagisColors.panel,
         title: const Text('Şifreli Yedeği Geri Yükle',
-            style: TextStyle(color: KutraColors.text)),
+            style: TextStyle(color: PelagisColors.text)),
         content: TextField(
           controller: passwordController,
           obscureText: true,
-          style: const TextStyle(color: KutraColors.text),
+          style: const TextStyle(color: PelagisColors.text),
           decoration: const InputDecoration(
             hintText: 'Yedek şifresi',
-            hintStyle: TextStyle(color: KutraColors.dim),
+            hintStyle: TextStyle(color: PelagisColors.dim),
             border: OutlineInputBorder(),
           ),
         ),
@@ -494,7 +494,7 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
     if (!mounted) return;
     await showModalBottomSheet(
       context: context,
-      backgroundColor: KutraColors.panel,
+      backgroundColor: PelagisColors.panel,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
@@ -507,22 +507,22 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
               width: 32,
               height: 4,
               decoration: BoxDecoration(
-                  color: KutraColors.dim,
+                  color: PelagisColors.dim,
                   borderRadius: BorderRadius.circular(2)),
             ),
             const Padding(
               padding: EdgeInsets.only(bottom: 16),
               child: Text('Ayarlar',
                   style: TextStyle(
-                      color: KutraColors.text,
+                      color: PelagisColors.text,
                       fontSize: 18,
                       fontWeight: FontWeight.w900)),
             ),
             ListTile(
               leading: const Icon(Icons.file_download_outlined,
-                  color: KutraColors.cyan),
+                  color: PelagisColors.cyan),
               title: const Text('Dışa Aktar (JSON)',
-                  style: TextStyle(color: KutraColors.text)),
+                  style: TextStyle(color: PelagisColors.text)),
               onTap: () {
                 Navigator.pop(ctx);
                 _exportAccounts();
@@ -530,55 +530,55 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
             ),
             ListTile(
               leading: const Icon(Icons.file_upload_outlined,
-                  color: KutraColors.cyan),
+                  color: PelagisColors.cyan),
               title: const Text('İçe Aktar (JSON)',
-                  style: TextStyle(color: KutraColors.text)),
+                  style: TextStyle(color: PelagisColors.text)),
               onTap: () {
                 Navigator.pop(ctx);
                 _importAccounts();
               },
             ),
-            const Divider(color: KutraColors.border, height: 1),
+            const Divider(color: PelagisColors.border, height: 1),
             ListTile(
               leading:
-                  const Icon(Icons.lock_outline, color: KutraColors.purple),
+                  const Icon(Icons.lock_outline, color: PelagisColors.purple),
               title: const Text('Şifreli Yedek Oluştur',
-                  style: TextStyle(color: KutraColors.text)),
+                  style: TextStyle(color: PelagisColors.text)),
               onTap: () {
                 Navigator.pop(ctx);
                 _exportEncryptedBackup();
               },
             ),
             ListTile(
-              leading: const Icon(Icons.lock_open, color: KutraColors.purple),
+              leading: const Icon(Icons.lock_open, color: PelagisColors.purple),
               title: const Text('Şifreli Yedeği Geri Yükle',
-                  style: TextStyle(color: KutraColors.text)),
+                  style: TextStyle(color: PelagisColors.text)),
               onTap: () {
                 Navigator.pop(ctx);
                 _importEncryptedBackup();
               },
             ),
-            const Divider(color: KutraColors.border, height: 1),
+            const Divider(color: PelagisColors.border, height: 1),
             StatefulBuilder(
               builder: (ctx, setInnerState) => SwitchListTile(
                 secondary: Icon(
                   Icons.fingerprint,
                   color: !biometricAvailable
-                      ? KutraColors.dim
+                      ? PelagisColors.dim
                       : biometricEnabled
-                          ? KutraColors.cyan
-                          : KutraColors.dim,
+                          ? PelagisColors.cyan
+                          : PelagisColors.dim,
                 ),
                 title: const Text('Biyometrik Kilit',
-                    style: TextStyle(color: KutraColors.text)),
+                    style: TextStyle(color: PelagisColors.text)),
                 subtitle: Text(
                   !biometricAvailable
                       ? 'Bu platformda biyometrik kilit kullanılamıyor'
                       : 'Platformun biyometrik doğrulamasını kullanır',
-                  style: const TextStyle(color: KutraColors.muted),
+                  style: const TextStyle(color: PelagisColors.muted),
                 ),
                 value: biometricEnabled,
-                activeTrackColor: KutraColors.cyan,
+                activeTrackColor: PelagisColors.cyan,
                 onChanged: !biometricAvailable
                     ? null
                     : (value) async {
@@ -725,8 +725,8 @@ class _AuthenticatorHomeState extends State<AuthenticatorHome> {
       floatingActionButton: _accounts.isNotEmpty && !_loading
           ? FloatingActionButton(
               onPressed: _openScanner,
-              backgroundColor: KutraColors.cyan,
-              foregroundColor: KutraColors.black,
+              backgroundColor: PelagisColors.cyan,
+              foregroundColor: PelagisColors.black,
               child: const Icon(Icons.qr_code_scanner),
             )
           : null,
@@ -780,9 +780,9 @@ class _MobileHeader extends StatelessWidget {
         const SizedBox(width: 10),
         const Expanded(
           child: Text(
-            'Kutra',
+            'Pelagis',
             style: TextStyle(
-              color: KutraColors.text,
+              color: PelagisColors.text,
               fontSize: 20,
               fontWeight: FontWeight.w900,
             ),
@@ -792,15 +792,15 @@ class _MobileHeader extends StatelessWidget {
           onPressed: onSettings,
           icon: const Icon(Icons.settings_outlined),
           tooltip: 'Ayarlar',
-          color: KutraColors.muted,
+          color: PelagisColors.muted,
         ),
         IconButton.filled(
           onPressed: onScan,
           icon: const Icon(Icons.qr_code_scanner, size: 22),
           tooltip: 'QR kod oku',
           style: IconButton.styleFrom(
-            backgroundColor: KutraColors.cyan,
-            foregroundColor: KutraColors.black,
+            backgroundColor: PelagisColors.cyan,
+            foregroundColor: PelagisColors.black,
             minimumSize: const Size(40, 40),
           ),
         ),
@@ -831,9 +831,9 @@ class _DesktopHeader extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: KutraColors.panel.withAlpha(199),
+          color: PelagisColors.panel.withAlpha(199),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: KutraColors.borderStrong),
+          border: Border.all(color: PelagisColors.borderStrong),
           boxShadow: const [
             BoxShadow(
               color: Color(0x3300D9F5),
@@ -858,9 +858,9 @@ class _DesktopHeader extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Kutra',
+                        'Pelagis',
                         style: TextStyle(
-                          color: KutraColors.text,
+                          color: PelagisColors.text,
                           fontSize: 26,
                           fontWeight: FontWeight.w900,
                           letterSpacing: 0,
@@ -870,7 +870,7 @@ class _DesktopHeader extends StatelessWidget {
                       Text(
                         'Authenticator',
                         style: TextStyle(
-                          color: KutraColors.cyan,
+                          color: PelagisColors.cyan,
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0,
@@ -883,7 +883,7 @@ class _DesktopHeader extends StatelessWidget {
                   onPressed: onSettings,
                   icon: const Icon(Icons.settings_outlined),
                   tooltip: 'Ayarlar',
-                  color: KutraColors.muted,
+                  color: PelagisColors.muted,
                 ),
                 const SizedBox(width: 4),
                 IconButton.filled(
@@ -891,8 +891,8 @@ class _DesktopHeader extends StatelessWidget {
                   icon: const Icon(Icons.qr_code_scanner),
                   tooltip: 'QR kod oku',
                   style: IconButton.styleFrom(
-                    backgroundColor: KutraColors.cyan,
-                    foregroundColor: KutraColors.black,
+                    backgroundColor: PelagisColors.cyan,
+                    foregroundColor: PelagisColors.black,
                   ),
                 ),
               ],
@@ -901,7 +901,7 @@ class _DesktopHeader extends StatelessWidget {
             const Text(
               'Sınırların ötesinde güvenlik: QR kodu okut veya otpauth bağlantısını yapıştır, TOTP/HOTP kodlarını cihazında güvenli alanda sakla.',
               style: TextStyle(
-                color: KutraColors.muted,
+                color: PelagisColors.muted,
                 height: 1.42,
                 fontSize: 15,
                 fontWeight: FontWeight.w500,
@@ -939,17 +939,17 @@ class _FeaturePill extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white.withAlpha(13),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: KutraColors.border),
+        border: Border.all(color: PelagisColors.border),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 16, color: KutraColors.cyan),
+          Icon(icon, size: 16, color: PelagisColors.cyan),
           const SizedBox(width: 7),
           Text(
             label,
             style: const TextStyle(
-              color: KutraColors.text,
+              color: PelagisColors.text,
               fontSize: 12,
               fontWeight: FontWeight.w800,
             ),
@@ -974,9 +974,9 @@ class _ManualEntry extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
-        color: KutraColors.panel,
+        color: PelagisColors.panel,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: KutraColors.border),
+        border: Border.all(color: PelagisColors.border),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -986,25 +986,25 @@ class _ManualEntry extends StatelessWidget {
               controller: controller,
               minLines: 1,
               maxLines: 3,
-              style: const TextStyle(color: KutraColors.text),
+              style: const TextStyle(color: PelagisColors.text),
               onSubmitted: (_) => onSubmit(),
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.key, color: KutraColors.dim),
-                hintText: 'otpauth://totp/Kutra:mail@domain.com?...',
-                hintStyle: const TextStyle(color: KutraColors.dim),
+                prefixIcon: const Icon(Icons.key, color: PelagisColors.dim),
+                hintText: 'otpauth://totp/Pelagis:mail@domain.com?...',
+                hintStyle: const TextStyle(color: PelagisColors.dim),
                 filled: true,
-                fillColor: KutraColors.black,
+                fillColor: PelagisColors.black,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: KutraColors.border),
+                  borderSide: const BorderSide(color: PelagisColors.border),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: KutraColors.border),
+                  borderSide: const BorderSide(color: PelagisColors.border),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: KutraColors.cyan),
+                  borderSide: const BorderSide(color: PelagisColors.cyan),
                 ),
               ),
             ),
@@ -1017,8 +1017,8 @@ class _ManualEntry extends StatelessWidget {
               icon: const Icon(Icons.add),
               tooltip: 'Ekle',
               style: IconButton.styleFrom(
-                backgroundColor: KutraColors.cyan,
-                foregroundColor: KutraColors.black,
+                backgroundColor: PelagisColors.cyan,
+                foregroundColor: PelagisColors.black,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(8),
                 ),
@@ -1076,11 +1076,11 @@ class _OtpCard extends StatelessWidget {
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
         decoration: BoxDecoration(
-          color: KutraColors.danger.withAlpha(40),
+          color: PelagisColors.danger.withAlpha(40),
           borderRadius: BorderRadius.circular(8),
         ),
         child: const Icon(Icons.delete_outline,
-            color: KutraColors.danger, size: 28),
+            color: PelagisColors.danger, size: 28),
       ),
       confirmDismiss: (_) async {
         onRemove();
@@ -1089,9 +1089,9 @@ class _OtpCard extends StatelessWidget {
       child: Container(
         padding: EdgeInsets.all(compact ? 14 : 16),
         decoration: BoxDecoration(
-          color: KutraColors.panel,
+          color: PelagisColors.panel,
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: KutraColors.border),
+          border: Border.all(color: PelagisColors.border),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1105,13 +1105,13 @@ class _OtpCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.white.withAlpha(13),
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: KutraColors.border),
+                    border: Border.all(color: PelagisColors.border),
                   ),
                   child: Icon(
                     isHotp
                         ? Icons.smart_button_outlined
                         : Icons.shield_outlined,
-                    color: KutraColors.cyan,
+                    color: PelagisColors.cyan,
                     size: compact ? 18 : 22,
                   ),
                 ),
@@ -1124,7 +1124,7 @@ class _OtpCard extends StatelessWidget {
                         account.displayIssuer,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: KutraColors.cyan,
+                          color: PelagisColors.cyan,
                           fontSize: compact ? 14 : 16,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0,
@@ -1134,7 +1134,7 @@ class _OtpCard extends StatelessWidget {
                         account.displayLabel,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
-                          color: KutraColors.muted,
+                          color: PelagisColors.muted,
                           fontSize: compact ? 12 : 13,
                         ),
                       ),
@@ -1146,15 +1146,15 @@ class _OtpCard extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                     decoration: BoxDecoration(
-                      color: KutraColors.purple.withAlpha(40),
+                      color: PelagisColors.purple.withAlpha(40),
                       borderRadius: BorderRadius.circular(4),
                       border:
-                          Border.all(color: KutraColors.purple.withAlpha(80)),
+                          Border.all(color: PelagisColors.purple.withAlpha(80)),
                     ),
                     child: Text(
                       'HOTP',
                       style: TextStyle(
-                        color: KutraColors.purple,
+                        color: PelagisColors.purple,
                         fontSize: compact ? 9 : 10,
                         fontWeight: FontWeight.w800,
                       ),
@@ -1165,7 +1165,7 @@ class _OtpCard extends StatelessWidget {
                   onPressed: onRemove,
                   icon: Icon(Icons.delete_outline, size: compact ? 18 : 22),
                   tooltip: 'Sil',
-                  color: KutraColors.muted,
+                  color: PelagisColors.muted,
                   visualDensity: VisualDensity.compact,
                 ),
               ],
@@ -1177,7 +1177,7 @@ class _OtpCard extends StatelessWidget {
                   child: SelectableText(
                     _groupCode(code),
                     style: TextStyle(
-                      color: KutraColors.text,
+                      color: PelagisColors.text,
                       fontSize: codeFontSize,
                       fontWeight: FontWeight.w900,
                       letterSpacing: 0,
@@ -1192,8 +1192,8 @@ class _OtpCard extends StatelessWidget {
                       icon: const Icon(Icons.skip_next, size: 22),
                       tooltip: 'Sonraki kod',
                       style: IconButton.styleFrom(
-                        backgroundColor: KutraColors.purple,
-                        foregroundColor: KutraColors.black,
+                        backgroundColor: PelagisColors.purple,
+                        foregroundColor: PelagisColors.black,
                         minimumSize: const Size(40, 40),
                       ),
                     ),
@@ -1209,7 +1209,7 @@ class _OtpCard extends StatelessWidget {
                   tooltip: 'Kopyala',
                   style: IconButton.styleFrom(
                     backgroundColor: Colors.white.withAlpha(15),
-                    foregroundColor: KutraColors.text,
+                    foregroundColor: PelagisColors.text,
                     minimumSize: const Size(40, 40),
                   ),
                 ),
@@ -1227,8 +1227,8 @@ class _OtpCard extends StatelessWidget {
                         minHeight: compact ? 5 : 6,
                         backgroundColor: Colors.white.withAlpha(20),
                         color: remaining! <= 5
-                            ? KutraColors.danger
-                            : KutraColors.cyan,
+                            ? PelagisColors.danger
+                            : PelagisColors.cyan,
                       ),
                     ),
                   ),
@@ -1239,7 +1239,7 @@ class _OtpCard extends StatelessWidget {
                       '${remaining}s',
                       textAlign: TextAlign.right,
                       style: TextStyle(
-                        color: KutraColors.text,
+                        color: PelagisColors.text,
                         fontWeight: FontWeight.w800,
                         fontSize: compact ? 12 : 13,
                       ),
@@ -1251,12 +1251,12 @@ class _OtpCard extends StatelessWidget {
               SizedBox(height: compact ? 8 : 10),
               Row(
                 children: [
-                  Icon(Icons.replay, size: 13, color: KutraColors.dim),
+                  Icon(Icons.replay, size: 13, color: PelagisColors.dim),
                   const SizedBox(width: 4),
                   Text(
                     'Adım ${account.counter}',
                     style: TextStyle(
-                      color: KutraColors.dim,
+                      color: PelagisColors.dim,
                       fontSize: compact ? 11 : 12,
                       fontWeight: FontWeight.w600,
                     ),
@@ -1292,9 +1292,9 @@ class _EmptyState extends StatelessWidget {
             height: 80,
             alignment: Alignment.center,
             decoration: BoxDecoration(
-              color: KutraColors.panel,
+              color: PelagisColors.panel,
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(color: KutraColors.borderStrong),
+              border: Border.all(color: PelagisColors.borderStrong),
               boxShadow: const [
                 BoxShadow(
                   color: Color(0x3300D9F5),
@@ -1305,7 +1305,7 @@ class _EmptyState extends StatelessWidget {
             ),
             child: const Icon(
               Icons.lock_clock,
-              color: KutraColors.cyan,
+              color: PelagisColors.cyan,
               size: 38,
             ),
           ),
@@ -1313,7 +1313,7 @@ class _EmptyState extends StatelessWidget {
           const Text(
             'Henüz hesap yok',
             style: TextStyle(
-              color: KutraColors.text,
+              color: PelagisColors.text,
               fontSize: 20,
               fontWeight: FontWeight.w900,
             ),
@@ -1325,7 +1325,7 @@ class _EmptyState extends StatelessWidget {
               'Başlamak için servisindeki otpauth QR kodunu okut veya bağlantıyı yapıştır.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: KutraColors.muted,
+                color: PelagisColors.muted,
                 height: 1.4,
                 fontWeight: FontWeight.w500,
               ),
@@ -1338,8 +1338,8 @@ class _EmptyState extends StatelessWidget {
               icon: const Icon(Icons.qr_code_scanner),
               label: const Text('QR Kod Okut'),
               style: FilledButton.styleFrom(
-                backgroundColor: KutraColors.cyan,
-                foregroundColor: KutraColors.black,
+                backgroundColor: PelagisColors.cyan,
+                foregroundColor: PelagisColors.black,
               ),
             ),
           ],
@@ -1388,7 +1388,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
       appBar: AppBar(
         title: const Text('QR kod oku'),
         backgroundColor: Colors.transparent,
-        foregroundColor: KutraColors.text,
+        foregroundColor: PelagisColors.text,
         elevation: 0,
         actions: [
           IconButton(
@@ -1412,7 +1412,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                   height: size,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
-                    border: Border.all(color: KutraColors.cyan, width: 3),
+                    border: Border.all(color: PelagisColors.cyan, width: 3),
                     boxShadow: const [
                       BoxShadow(
                         color: Color(0x6600D9F5),
@@ -1431,7 +1431,7 @@ class _QrScannerPageState extends State<QrScannerPage> {
                   'otpauth QR kodunu çerçevenin içine getir.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: KutraColors.text,
+                    color: PelagisColors.text,
                     fontWeight: FontWeight.w800,
                     fontSize: isDesktop ? 16 : 14,
                   ),

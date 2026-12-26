@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Kutra Authenticator</string>
+	<string>Pelagis Authenticator</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -13,7 +13,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>Kutra Authenticator</string>
+	<string>Pelagis Authenticator</string>
 	<key>NSCameraUsageDescription</key>
 	<string>QR kod ile otpauth hesaplarını eklemek için kamera kullanılır.</string>
 	<key>CFBundlePackageType</key>

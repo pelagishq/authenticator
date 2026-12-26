@@ -5,12 +5,12 @@ void main() {
   group('TOTP URI parsing', () {
     test('1. standard TOTP with issuer in both label and query', () {
       final account = OtpAuthParser.parse(
-        'otpauth://totp/Kutra:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Kutra&algorithm=SHA1&digits=6&period=30',
+        'otpauth://totp/Pelagis:user@example.com?secret=JBSWY3DPEHPK3PXP&issuer=Pelagis&algorithm=SHA1&digits=6&period=30',
       );
 
       expect(account.type, 'totp');
-      expect(account.issuer, 'Kutra');
-      expect(account.label, 'Kutra:user@example.com');
+      expect(account.issuer, 'Pelagis');
+      expect(account.label, 'Pelagis:user@example.com');
       expect(account.displayLabel, 'user@example.com');
       expect(account.secret, 'JBSWY3DPEHPK3PXP');
       expect(account.algorithm, 'SHA1');
@@ -170,7 +170,7 @@ void main() {
       );
 
       expect(account.issuer, '');
-      expect(account.displayIssuer, 'Kutra');
+      expect(account.displayIssuer, 'Pelagis');
     });
 
     test('unusual digits (12)', () {

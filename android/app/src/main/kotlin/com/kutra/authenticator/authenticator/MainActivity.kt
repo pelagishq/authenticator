@@ -1,4 +1,4 @@
-package com.kutra.authenticator
+package com.pelagis.authenticator
 
 import io.flutter.embedding.android.FlutterActivity
 
